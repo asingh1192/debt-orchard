@@ -3,7 +3,7 @@ export function probeNaNCompare(x) {
   return x === Number.NaN;
 }
 export function probeDuplicateKeys() {
-  return { status: "new", retries: 0, status: "pending" };
+  return { status: "new", retries: 0, state: "pending" };
 }
 export function probeDuplicateCondition(x) {
   if (x > 10) {
