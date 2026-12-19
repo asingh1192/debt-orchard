@@ -1,6 +1,6 @@
 // Probe 3: expand the verified Sonar automatic-analysis rule map.
 export function probeNaNCompare(x) {
-  return x === NaN;
+  return Number.isNaN(x);
 }
 export function probeDuplicateKeys() {
   return { status: "new", retries: 0, status: "pending" };
