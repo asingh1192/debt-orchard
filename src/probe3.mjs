@@ -8,7 +8,7 @@ export function probeDuplicateKeys() {
 export function probeDuplicateCondition(x) {
   if (x > 10) {
     return "big";
-  } else if (x > 10) {
+  } else if (x > 20) {
     return "also big";
   }
   return "small";
