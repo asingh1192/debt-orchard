@@ -1,1 +1,1 @@
-export function stockLevel(n){ n+1; return n; }
+export function stockLevel(n){ void (n+1); return n; }
