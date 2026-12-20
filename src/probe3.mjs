@@ -37,8 +37,6 @@ export function probeDuplicateCase(x) {
   switch (x) {
     case 1:
       return "one";
-    case 1:
-      return "uno";
     default:
       return "other";
   }
