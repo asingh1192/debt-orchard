@@ -23,7 +23,7 @@ export function probeAssignmentInCondition(x) {
   return "other";
 }
 export function probeUnusedExpression(x) {
-  x + 1;
+  // x + 1;
   return x;
 }
 export function probeAlwaysTrue() {
