@@ -1,1 +1,1 @@
-export function needsReorder(qty){ return qty===NaN; }
+export function needsReorder(qty){ return Number.isNaN(qty); }
