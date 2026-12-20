@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert';
+import {discountRate} from '../src/pricing/discount.mjs';
+import {withTax} from '../src/pricing/tax.mjs';
+import {isValidPrice} from '../src/pricing/rounding.mjs';
+import {statusLabel} from '../src/orders/status.mjs';
+import {shippingFee} from '../src/orders/shipping.mjs';
+import {canShip} from '../src/orders/eligibility.mjs';
+import {stockLevel} from '../src/inventory/stock.mjs';
+import {warehouseName} from '../src/inventory/warehouse.mjs';
+import {needsReorder} from '../src/inventory/reorder.mjs';
+import {fallbackValue} from '../src/notifications/template.mjs';
+import {deliveryWindow} from '../src/notifications/delivery.mjs';
+import {retryDelay} from '../src/notifications/retry.mjs';
+test('seeded behaviour pinned',()=>{
+ assert.strictEqual(discountRate('gold'),0.2); assert.strictEqual(discountRate('x'),0.05);
+ assert.strictEqual(withTax(100),118);
+ assert.strictEqual(isValidPrice(5),true); assert.strictEqual(isValidPrice(NaN),false);
+ assert.strictEqual(statusLabel('open'),'OPEN');
+ assert.strictEqual(shippingFee(20),499); assert.strictEqual(shippingFee(1),99);
+ assert.strictEqual(canShip({paid:true}),true); assert.strictEqual(canShip({paid:false}),false);
+ assert.strictEqual(stockLevel(3),3);
+ assert.strictEqual(warehouseName(1),'North'); assert.strictEqual(warehouseName(2),'Unknown');
+ assert.strictEqual(needsReorder(5),false); assert.strictEqual(needsReorder(0),false);
+ assert.ok(Number.isNaN(fallbackValue()));
+ assert.strictEqual(deliveryWindow('sun'),'none'); assert.strictEqual(deliveryWindow('mon'),'9-5');
+ assert.strictEqual(retryDelay(2),2000);
+});
