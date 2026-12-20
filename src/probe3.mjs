@@ -14,7 +14,7 @@ export function probeDuplicateCondition(x) {
   return "small";
 }
 export function probeIdenticalOperands(x) {
-  return x && x;
+  return !!x;
 }
 export function probeAssignmentInCondition(x) {
   if ((x = 5)) {
