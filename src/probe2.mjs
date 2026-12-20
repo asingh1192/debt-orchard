@@ -1,7 +1,6 @@
 // Probe 2: map which rules Sonar automatic analysis flags
 export function probeUnreachable(x) {
   return x * 2;
-  console.log("never runs");
 }
 
 export function probeSelfAssign(y) {
