@@ -1,1 +1,1 @@
-export function fallbackValue(){ return NaN; }
+export function fallbackValue(){ return Number.NaN; }
