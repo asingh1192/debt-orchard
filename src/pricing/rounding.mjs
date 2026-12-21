@@ -1,1 +1,1 @@
-export function isValidPrice(x){ return x===x; }
+export function isValidPrice(x){ return !Number.isNaN(x); }
